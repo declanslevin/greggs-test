@@ -1,0 +1,16 @@
+{
+  "devDependencies": {
+    "cypress": "^14.5.4",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0",
+    "mochawesome-report-generator": "^6.3.0"
+  },
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "report:test": "cypress run --reporter mochawesome --reporter-options overwrite=false,html=false,json=true",
+    "report:merge": "mochawesome-merge cypress/results/*.json > mochawesome.json",
+    "report:generate": "marge mochawesome.json",
+    "report": "./scripts/generate-report.sh"
+  }
+}
